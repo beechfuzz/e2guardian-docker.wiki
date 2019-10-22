@@ -7,15 +7,19 @@ If you want to disable it, then you have two options:
 ## Option 1: 
 You can manually `build` the Docker image with the Dockerfile and include the `SSLMITM=off` argument in the command, like so:
     
-        docker build -t e2guardian --build-arg SSLMITM=off .
+    docker build -t e2guardian --build-arg SSLMITM=off .
 
 This will build the docker image with SSL MITM disabled.
 
 ## Option 2:
-If the container already exists, then you can just make a few configuration changes.  You can edit these by accessing the container directly (`docker exec -it e2guardian /bin/sh`) and using `vi`, or you can edit them directly on the host at the location that you set up the `/app/config` volume for.
-* In `/app/config/e2guardian.conf`, find the line that says `enablessl = on` and change it to `enablessl = off`.
-* In `/app/config/e2guardianf1.conf`:
-  * Find the line that says `sslmitm = on` and change it to `sslmitm = off`
-  * Find the line that says `mitmcheckcert = on` and change it to `mitmcheckcert = off`
+If the container already exists and is running, then you can run this one command from your host to disable SSL MITM:
 
-Then restart the docker container: `docker restart e2guardian`
+    docker exec -it e2guardian /app/sbin/enablesslmitm.sh "off" && docker restart e2guardian
+
+# Enabling SSL MITM
+
+If SSL MITM is currently disabled for whatever reason, then you can enable it by running the following command from your host:
+
+    docker exec -it e2guardian /app/sbin/enablesslmitm.sh "on" && docker restart e2guardian
+
+**WARNING:** This will overwrite all SSL certs in the `/app/config/ssl/servercerts` directory.
