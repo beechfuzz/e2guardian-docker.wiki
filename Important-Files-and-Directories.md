@@ -1,8 +1,8 @@
 All E2Guardian files are contained within the `/app` directory in the container.  This makes managing it very simple.
 
-Path | Description |
---|--|
-`/app/`  | Contains all files and directories for E2Guardian  |
+Path | Description
+--|--
+`/app/`  | Contains all files and directories for E2Guardian 
 `/app/config/`| Contains all E2Guardian configuration files and lists
 `/app/config/e2guardian.conf`| Main E2Guardian configuration file
 `/app/config/examplef1.story`| Storyboard file for the default filtergroup
@@ -11,3 +11,38 @@ Path | Description |
 `/app/config/ssl/`| Contains all of the SSL certs and keys for SSL MITM
 `/app/config/ssl/generatedcerts/`|Contains all of the upstream SSL certs used for MITM
 `/app/config/ssl/servercerts/`|Contains all of the SSL certs created during the build process
+`/app/sbin/enablesslmitm.sh`|A tool I created that lets you easily toggle SSL MITM on/off
+`/app/sbin/entrypoint.sh`|Container entrypoint script that prepares the environment and starts E2Guardian
+
+&nbsp;
+
+## `/app/sbin/enablesslmitm.sh`
+This script lets you easily toggle SSL MITM without the user having to directly edit any configuration files.
+
+    Usage: enablesslmitm.sh -g [-b] 
+           enablesslmitm.sh -d 
+           enablesslmitm.sh -D [-b]  
+           enablesslmitm.sh -h 
+ 
+     -b, --backup           Backup any certs that are present before overwriting/deleting them
+     -d, --disable          Disable SSL MITM
+     -D, --disable-delete   Disable SSL MITM and delete any certs that are present
+     -g, --generate         Generate new SSL certs \(overwrites previous ones\)
+     -h, --help             Display this help menu
+
+When using the `-b` parameter, a .tar.gz file is created in `/app/config/ssl/backup`.
+
+To use this tool when directly inside the container: `/app/sbin/enablesslmitm.sh`
+
+To use this tool from the host: `docker exec -it e2guardian /app/sbin/enablesslmitm.sh && docker restart e2guardian`
+
+### Example uses:
+
+|Description|<div style="width:1000px">Command</div>|
+---|---
+Enable SSL MITM|`/app/sbin/enablesslmitm.sh`
+Enable & create new certs in `/app/config/ssl/servercerts/` <br>(will overwrite any existing certs)|`/app/sbin/enablesslmitm.sh -g`
+Enable & backup all existing certs before creating new ones|`/app/sbin/enablesslmitm.sh -g -b`
+Disable SSL MITM|`/app/sbin/enablesslmitm.sh -d`
+Disable & delete all certs in `/app/config/ssl/servercerts/`|`/app/sbin/enablesslmitm.sh -D` 
+Disable & backup all existing SSL certs in `/app/config/ssl/`<br>`servercerts/` before deleting them|`/app/sbin/enablesslmitm.sh -D -b`
