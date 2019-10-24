@@ -22,7 +22,7 @@ To find yours, run the  `id <user>`  command in your host.  Example:
 In the output of the first command, you can see that the `dockeruser` account owns the `e2g` folder (which will be used for the volume) on the host.    Running `id dockeruser` outputs the UID and GID.  Therefore, I would add `-e PUID=1011` and `-e PGID=1011` to my `docker run` command, like so:
 
     docker run -d --name="e2guardian" \
-        -v /docker/volumes/e2g/config:/app/config \
+        -v /docker/volumes/e2g/config:/app/e2guardian/config \
         -p 8080:8080 \
         -e PUID=1011 \
         -e PGID=1011 \
