@@ -27,7 +27,7 @@ Build_args allow you to customize the installation and are entirely optional.  B
 Argument |Meaning 
 -|-
 `--build-arg SSLMITM=no`|Install E2Guardian with [SSL MITM](https://github.com/beechfuzz/e2guardian-docker/wiki/SSL-MITM) disabled.
-`--build-arg FILEBROWSER=yes`|Also install [Filebrowser](https://github.com/beechfuzz/e2guardian-docker/wiki/Filebrowser) web-GUI.
+`--build-arg FILEBROWSER=yes`|Also install [Filebrowser](https://github.com/beechfuzz/e2guardian-docker/wiki/Filebrowser) web-GUI.  Adds about 40MB to the size of the image.
 
 Building from the Dockerfile without any [build_args] would be equivalent to running `docker pull beechfuzz/e2guardian`.  
 
@@ -69,3 +69,11 @@ The example command above:
 * Forwards port 8080 traffic from the host to port 8080 on the container
 * Modifies the UID and GID of the user in the container that runs the `e2guardian` process
 * Forces the container to restart if it fails or crashes
+
+If you installed [Filebrowser](https://github.com/beechfuzz/e2guardian-docker/wiki/Filebrowser), then you should also include these arguments as well:
+
+|Argument |Meaning 
+-|-
+|`-v /path/to/filebrowser/config:/app/filebrowser/config`|Make Filebrowser config files persistent
+|`-v /path/to/filebrowser/log:/app/filebrowser/log`| Make Filebrowser logs persistent
+|`-p ####:80`| Port forward from port #### on host to port 80 on the container.
