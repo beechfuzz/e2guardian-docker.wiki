@@ -22,4 +22,4 @@ If SSL MITM is currently disabled for whatever reason, then you can enable it by
 
     docker exec -it e2guardian /app/sbin/enablesslmitm.sh && docker restart e2guardian
 
-**WARNING:** This will overwrite all SSL certs in the `/app/e2guardian/config/ssl/servercerts` directory.  If you had previously installed the public key Root CA certs from the `/app/e2guardian/config/ssl/servercerts` directory onto any clients, those certs will no longer be used.  You will have to re-install the newly generated public key Root CA certs onto each client.
+You can find more information about enablesslmitm.sh [here](https://github.com/beechfuzz/e2guardian-docker/wiki/Important-Files-and-Directories#appsbinenablesslmitmsh).
