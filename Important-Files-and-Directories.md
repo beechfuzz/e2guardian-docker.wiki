@@ -11,8 +11,8 @@ Path | Description
 `/app/config/ssl/`| Contains all of the SSL certs and keys for SSL MITM
 `/app/config/ssl/generatedcerts/`|Contains all of the upstream SSL certs used for MITM
 `/app/config/ssl/servercerts/`|Contains all of the SSL certs created during the build process
-`/app/sbin/enablesslmitm.sh`|A tool I created that lets you easily toggle SSL MITM on/off
-`/app/sbin/entrypoint.sh`|Container entrypoint script that prepares the environment and starts E2Guardian
+[`/app/sbin/enablesslmitm.sh`](#appsbinenablesslmitmsh)|A tool I created that lets you easily toggle SSL MITM on/off
+[`/app/sbin/entrypoint.sh`](#appsbinentrypointsh)|Container entrypoint script that prepares the environment and starts E2Guardian
 
 &nbsp;
 
@@ -46,3 +46,16 @@ Enable & backup all existing certs before creating new ones|`/app/sbin/enablessl
 Disable SSL MITM|`/app/sbin/enablesslmitm.sh -d`
 Disable & delete all certs in `/app/config/ssl/servercerts/`|`/app/sbin/enablesslmitm.sh -D` 
 Disable & backup all existing SSL certs in `/app/config/ssl/`<br>`servercerts/` before deleting them|`/app/sbin/enablesslmitm.sh -D -b`
+
+
+&nbsp;
+
+## `/app/sbin/entrypoint.sh`
+This is the [Entrypoint](https://docs.docker.com/engine/reference/builder/#entrypoint) for the container; it's the first thing that is ran when the container is started.  It is created during the build-phase of the Dockerfile, and is responsible for:
+
+* Setting the UID/GID of the e2guardian user account
+* Ensuring the `/app/config` directory is not empty
+* Removing any existing `.pid` file that could prevent e2guardian from starting
+* Ensuring correct ownership and permissions of all files in the `/app` directory
+* Starting E2Guardian
+
