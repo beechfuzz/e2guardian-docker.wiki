@@ -3,6 +3,7 @@
 [Quick Info](#quick-info) |
 [Quick Start](#quick-start) |
 [About This Project](#about-this-project) |
+[About Me](#about-me) |
 
 
 # Quick Info
