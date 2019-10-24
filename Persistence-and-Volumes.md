@@ -8,9 +8,9 @@ The data on a container does not persist when that container no longer exists. T
 
 `/container/path` is the path inside of the container that will be made available to the local host.  
 
-Let's say you want the `/app/config` volume in the container to be available at `/docker/volumes/e2g/config` on the host. You would add the following `-v` parameter to your `docker run` command:
+Let's say you want the `/app/e2guardian/config` volume in the container to be available at `/docker/volumes/e2g/config` on the host. You would add the following `-v` parameter to your `docker run` command:
 
-    -v /docker/volumes/e2g/config:/app/config
+    -v /docker/volumes/e2g/config:/app/e2guardian/config
 
 The relevant paths for this container are discussed below.
 
@@ -18,10 +18,10 @@ The relevant paths for this container are discussed below.
 
 ## Relevant Volumes
 
-### `/app/config`
+### `/app/e2guardian/config`
 
 This is the location for all of the E2Guardian configuration files and lists. Enabling this volume will allow you to make configuration changes without having to create a shell directly into the container.
 
-### `/app/log`
+### `/app/e2guardian/log`
 
-This container also has an `/app/log` volume where the `access.log` file resides. This volume is not necessary, but it is convenient to be able to access the log from within the host machine without having to shell directly into the container.
+This container also has an `/app/e2guardian/log` volume where the `access.log` file resides. This volume is not necessary, but it is convenient to be able to access the log from within the host machine without having to shell directly into the container.
