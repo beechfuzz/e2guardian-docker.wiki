@@ -18,7 +18,7 @@ Manually building is simple as well and allows greater control.  All you need to
 
 Replace `<folder_containing_Dockerfile>` with the path to the **folder** that has the Dockerfile.  DO NOT USE THE FULL PATH TO THE DOCKERFILE.
 
-Replace `[build_args]` with any build_args's that you want to include.  More info [below](#build_args).
+Replace `[build_args]` with any build_args that you want to include.  More info [below](#build_args).
 
 ### [build_args]
 
