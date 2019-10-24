@@ -22,4 +22,4 @@ If SSL MITM is currently disabled for whatever reason, then you can enable it by
 
     docker exec -it e2guardian /app/sbin/enablesslmitm.sh && docker restart e2guardian
 
-You can find more information about enablesslmitm.sh [here](https://github.com/beechfuzz/e2guardian-docker/wiki/Important-Files-and-Directories#appsbinenablesslmitmsh).
+You can find more information about `enablesslmitm.sh` [here](https://github.com/beechfuzz/e2guardian-docker/wiki/Important-Files-and-Directories#appsbinenablesslmitmsh).
