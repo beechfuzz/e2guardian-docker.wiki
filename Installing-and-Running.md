@@ -1,6 +1,6 @@
 # Installing E2Guardian
 
-By default, this image installed E2Guardian with [SSL MITM](https://github.com/beechfuzz/e2guardian-docker/wiki/SSL-MITM) **enabled**.  There are two methods to installing this container: automatically via Docker Hub or manually via Dockerfile.
+By default, this image installs E2Guardian with [SSL MITM](https://github.com/beechfuzz/e2guardian-docker/wiki/SSL-MITM) **enabled**.  There are two methods to installing this container: automatically via Docker Hub or manually via Dockerfile.
 
 ## Docker Hub Installation (automatic)
 
