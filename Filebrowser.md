@@ -1,20 +1,38 @@
-This Docker image has the ability to install a web-GUI  called [Filebrowser](https://filebrowser.xyz), which will allow you to edit E2Guardian `/app/e2guardian/config` files from your browser.  To enable Filebrowser, you will need to manually build the image with `--build-arg FILEBROWSER=yes` in your `docker build` command, like so:
+This Docker image has the ability to install a web-GUI  called [Filebrowser](https://filebrowser.xyz), which will allow you to edit E2Guardian `/app/e2guardian/config` files from your browser.  
+
+## Enabling Filebrowser
+
+To enable Filebrowser, you will need to manually build the image with `--build-arg FILEBROWSER=yes` in your `docker build` command, like so:
 
     docker build -t beechfuzz/e2guardian --build-arg FILEBROWSER=yes .
 
 **Note:** This will add about 40MB to the size to the size of the image.
 
-Then, create the container with following included arguments:
+After building it, create the container with following included arguments:
 
 |Argument |Meaning 
 -|-
 |`-v /path/to/filebrowser/config:/app/filebrowser/config`|Make Filebrowser config files persistent
-|`-v /path/to/filebrowser/log:/app/filebrowser/log/`| Make Filebrowser logs persistent
+|`-v /path/to/filebrowser/log:/app/filebrowser/log`| Make Filebrowser logs persistent
 |`-p ####:80`| Port forward from port #### on host to port 80 on the container.
+
+Your complete `docker run` command could look something like this:
+
+    docker run -d --name="e2guardian" \
+        -v /opt/docker/volumes/e2g/config:/app/e2guardian/config \
+        -v /opt/docker/volumes/e2g/log:/app/e2guardian/log \
+        -v /opt/docker/volumes/filebrowser/config:/app/filebrowser/config \
+        -v /opt/docker/volumes/filebrowser/log:/app/filebrowser/log \
+        -p 8080:8080 \
+        -p 80:80 \
+        -e PUID=1234 \
+        -e PGID=1234 \
+        --restart=unless-stopped \
+        beechfuzz/e2guardian
 
 &nbsp;
 
-### Filebrowser Files
+## Filebrowser Files
 
 When enabled, you will have the following Filebrowser related files:
 
