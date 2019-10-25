@@ -54,8 +54,8 @@ You can add the following arguments to the `docker run` command for better contr
 |-|-|
 |`-v /path/to/config:/app/e2guardian/config`|Make config files and lists persistent|
 |`-v /path/to/log:/app/e2guardian/log`| Make logs persistent|
-|`-e PUID=####`| Specify UID to use inside the container.  [More info](https://github.com/beechfuzz/e2guardian-docker/wiki/PUID-&-PGID) below.|
-|`-e PGID=####`| Specify GID to use inside the container.  [More info](https://github.com/beechfuzz/e2guardian-docker/wiki/PUID-&-PGID) below.|
+|`-e PUID=####`| Specify UID to use inside the container.  [More info](https://github.com/beechfuzz/e2guardian-docker/wiki/PUID-&-PGID).|
+|`-e PGID=####`| Specify GID to use inside the container.  [More info](https://github.com/beechfuzz/e2guardian-docker/wiki/PUID-&-PGID).|
 
 You can read more about the `-v` parameter at the [Persistence and Volumes](https://github.com/beechfuzz/e2guardian-docker/wiki/Persistence-and-Volumes) wiki page, and the `-e` parameter at the [PUID & PGID](https://github.com/beechfuzz/e2guardian-docker/wiki/PUID-&-PGID) wiki page.
 
