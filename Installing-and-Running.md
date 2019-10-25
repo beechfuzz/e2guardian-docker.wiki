@@ -49,8 +49,8 @@ Argument |Meaning
 `-v /path/to/config:/app/e2guardian/config`|Make config files and lists [persistent](https://github.com/beechfuzz/e2guardian-docker/wiki/Persistence-and-Volumes)
 `-v /path/to/log:/app/e2guardian/log`| Make logs persistent
 `-p ####:8080`| Forwards traffic on port #### from the host to port 8080 on the container.
-`-e PUID=####`| Specify UID to use inside the container.  [More info](https://github.com/beechfuzz/e2guardian-docker/wiki/PUID-&-PGID) below.
-`-e PGID=####`| Specify GID to use inside the container.  [More info](https://github.com/beechfuzz/e2guardian-docker/wiki/PUID-&-PGID) below.
+`-e PUID=####`| Specify UID to use inside the container.  [More info](https://github.com/beechfuzz/e2guardian-docker/wiki/PUID-&-PGID).
+`-e PGID=####`| Specify GID to use inside the container.  [More info](https://github.com/beechfuzz/e2guardian-docker/wiki/PUID-&-PGID).
 `--restart=unless-stopped`|Ensures the container restarts automatically if there's a failure.
 
 Here's an example `docker run` command:
