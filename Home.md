@@ -47,7 +47,7 @@ If you want persistent data, then run the following command instead:
         
 You can read more about the `-v` parameter, and the `PUID` and `PGID` variables in the [Optional Arguments](#optional-arguments) section below.
 
-### Optional Arguments
+### Recommended Arguments
 You can add the following arguments to the `docker run` command for better control over the container:
 
 |Argument |Meaning |
