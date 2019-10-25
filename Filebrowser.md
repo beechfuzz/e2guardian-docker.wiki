@@ -4,7 +4,7 @@ This Docker image has the ability to install a web-GUI  called [Filebrowser](htt
 
 To enable Filebrowser, you will need to manually build the image with `--build-arg FILEBROWSER=yes` in your `docker build` command, like so:
 
-    docker build -t beechfuzz/e2guardian --build-arg FILEBROWSER=yes .
+    docker build -t beechfuzz/e2guardian --build-arg FILEBROWSER=yes <path_to_Dockerfile_folder>
 
 **Note:** This will add about 40MB to the size to the size of the image.
 
