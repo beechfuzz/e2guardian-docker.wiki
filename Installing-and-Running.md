@@ -80,6 +80,7 @@ The example command above:
 * Configures the container's DNS to use 10.20.30.40, 1.1.1.1, and 1.0.0.1
 * Forces the container to restart if it fails or crashes
 
+#### Filebrowser
 If you installed [Filebrowser](https://github.com/beechfuzz/e2guardian-docker/wiki/Filebrowser), then you should also include these arguments as well:
 
 |Argument |Meaning 
