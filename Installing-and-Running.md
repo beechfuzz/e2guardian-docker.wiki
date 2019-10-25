@@ -39,7 +39,7 @@ Running E2Guardian is straight-forward; the command syntax is:
 
     docker run -d --name="e2guardian" \
         [arguments] \
-    beechfuzz/e2guardian
+        beechfuzz/e2guardian
 
 ### [arguments]
 At a minimum, you should include the following arguments:
