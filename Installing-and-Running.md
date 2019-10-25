@@ -49,8 +49,14 @@ Argument |Meaning
 `-v /path/to/config:/app/e2guardian/config`|Make config files and lists [persistent](https://github.com/beechfuzz/e2guardian-docker/wiki/Persistence-and-Volumes)
 `-v /path/to/log:/app/e2guardian/log`| Make logs persistent
 `-p ####:8080`| Forwards traffic on port #### from the host to port 8080 on the container.
+
+Additional optional arguments include:
+
+Argument |Meaning
+-|-
 `-e PUID=####`| Specify UID to use inside the container.  [More info](https://github.com/beechfuzz/e2guardian-docker/wiki/PUID-&-PGID).
 `-e PGID=####`| Specify GID to use inside the container.  [More info](https://github.com/beechfuzz/e2guardian-docker/wiki/PUID-&-PGID).
+`--dns=<IP_ADDR>`| Allows you specify a DNS server for the container to use.
 `--restart=unless-stopped`|Ensures the container restarts automatically if there's a failure.
 
 Here's an example `docker run` command:
@@ -61,6 +67,9 @@ Here's an example `docker run` command:
         -p 8080:8080 \
         -e PUID=1234 \
         -e PGID=1234 \
+        --dns=10.20.30.40
+        --dns=1.1.1.1
+        --dns=1.0.0.1
         --restart=unless-stopped \
     beechfuzz/e2guardian
 
@@ -68,6 +77,7 @@ The example command above:
 * Maps `/opt/docker/volumes/e2g/config` and `/opt/docker/volumes/e2g/log` on the host machine to `/app/e2guardian/config` and `/app/e2guardian/log` in the container, respectively.
 * Forwards port 8080 traffic from the host to port 8080 on the container
 * Modifies the UID and GID of the user in the container that runs the `e2guardian` process
+* Configures the container's DNS to use 10.20.30.40, 1.1.1.1, and 1.0.0.1
 * Forces the container to restart if it fails or crashes
 
 If you installed [Filebrowser](https://github.com/beechfuzz/e2guardian-docker/wiki/Filebrowser), then you should also include these arguments as well:
