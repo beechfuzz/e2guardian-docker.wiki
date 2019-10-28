@@ -56,6 +56,7 @@ Argument |Meaning
 -|-
 `-e PUID=####`| Specify UID to use inside the container.  [More info](https://github.com/beechfuzz/e2guardian-docker/wiki/PUID-&-PGID).
 `-e PGID=####`| Specify GID to use inside the container.  [More info](https://github.com/beechfuzz/e2guardian-docker/wiki/PUID-&-PGID).
+`-e E2G_MITM=disable`| Start the container with [SSL MITM](https://github.com/beechfuzz/e2guardian-docker/wiki/SSL-MITM) disabled.
 `--dns=<IP_ADDR>`| Allows you specify a DNS server for the container to use.
 `--restart=unless-stopped`|Ensures the container restarts automatically if there's a failure.
 
@@ -83,8 +84,18 @@ The example command above:
 #### Filebrowser
 If you installed [Filebrowser](https://github.com/beechfuzz/e2guardian-docker/wiki/Filebrowser), then you should also include these arguments as well:
 
-|Argument |Meaning 
+Argument|Meaning 
 -|-
-|`-v /path/to/filebrowser/config:/app/filebrowser/config`|Make Filebrowser config files persistent
-|`-v /path/to/filebrowser/log:/app/filebrowser/log`| Make Filebrowser logs persistent
-|`-p ####:80`| Port forward from port #### on host to port 80 on the container.
+`-v /path/to/filebrowser/config:/app/filebrowser/config`|Make Filebrowser config files persistent
+`-v /path/to/filebrowser/log:/app/filebrowser/log`| Make Filebrowser logs persistent
+`-p ####:80`| Port forward from port #### on host to port 80 on the container.
+
+Optional Filebrowser arguments include:
+
+Argument|Meaning 
+-|-
+`-e FILEBROWSER_ADDR="<IP_ADDR>"`|Tell Filebrowser to listen on the interface configured for <IP_ADDR>.  Default is 0.0.0.0 (all interfaces).
+`-e FILEBROWSER_PORT="<PORT>"`|Tell Filebrowser to listen on port <PORT>.  Default is 80.
+`-e FILEBROWSER_ROOT="/path"`|Specify the root folder that Filebrowser will display in the browser.  Default is "/app/e2guardian/config"
+`-e FILEBROWSER_DB="/path/to/db/file.db"`|Specify the path to .db file that Filebrowser will use.  Default is "/app/filebrowser/config/database.db"
+`-e FILEBROWSER_LOG="/path/to/filebrowser.log"`|Specify the path to the Filebrowser log.  Default is "/app/filebrowser/log/filebrowser.log"
