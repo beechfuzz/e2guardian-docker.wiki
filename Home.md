@@ -45,7 +45,7 @@ If you want persistent data, then run the following command instead:
         --restart=unless-stopped \
         beechfuzz/e2guardian
         
-You can read more about the `-v` parameter, and the `PUID` and `PGID` variables in the [Optional Arguments](#optional-arguments) section below.
+You can read more about the `-v` parameter, and the `PUID` and `PGID` variables in the [Installing and Running](https://github.com/beechfuzz/e2guardian-docker/wiki/Installing-and-Running#arguments) section.
 
 ### Recommended Arguments
 You can add the following arguments to the `docker run` command for better control over the container:
