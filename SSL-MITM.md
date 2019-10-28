@@ -1,4 +1,4 @@
-SSL MITM is enabled by default in this container.  You can find more info on how SSL MITM works [here](https://github.com/e2guardian/e2guardian/wiki/MITM---Filtering-HTTPS) and [here](https://github.com/e2guardian/e2guardian/blob/v5.3/notes/ssl_mitm).
+**SSL MITM is enabled by default** in this container.  You can find more info on how SSL MITM works [here](https://github.com/e2guardian/e2guardian/wiki/MITM---Filtering-HTTPS) and [here](https://github.com/e2guardian/e2guardian/blob/v5.3/notes/ssl_mitm).
 
 # Disabling SSL MITM
 
