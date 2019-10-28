@@ -18,41 +18,41 @@ Path | Description
 ### My added files/directories:
 Path | Description
 --|--
-[`/app/sbin/enablesslmitm.sh`](#appsbinenablesslmitmsh)|A tool I created that lets you easily toggle [SSL MITM](https://github.com/beechfuzz/e2guardian-docker/wiki/SSL-MITM) on/off
+[`/app/sbin/e2g-mitm.sh`](#appsbine2g-mitmsh)|A tool I created that lets you easily toggle [SSL MITM](https://github.com/beechfuzz/e2guardian-docker/wiki/SSL-MITM) on/off
 [`/app/sbin/entrypoint.sh`](#appsbinentrypointsh)|Container entrypoint script that prepares the environment and starts E2Guardian
 
 &nbsp;
 
-## `/app/sbin/enablesslmitm.sh`
+## `/app/sbin/e2g-mitm.sh`
 This script lets you easily toggle SSL MITM without the user having to directly edit any configuration files.
 
-    Usage: enablesslmitm.sh -g [-b] 
-           enablesslmitm.sh -d 
-           enablesslmitm.sh -D [-b]  
-           enablesslmitm.sh -h 
+    Usage: e2g-mitm.sh [options] 
  
-     -b, --backup           Backup any certs that are present before overwriting/deleting them
-     -d, --disable          Disable SSL MITM
-     -D, --disable-delete   Disable SSL MITM and delete any certs that are present
-     -g, --generate         Generate new SSL certs \(overwrites previous ones\)
-     -h, --help             Display this help menu
+      -b  Backup any certs that are present before overwriting/deleting them 
+      -d  Disable SSL MITM; can't be used with -g. 
+      -D  Disable SSL MITM and delete any certs that are present; can't be used with -g. 
+      -e  Enable SSL MITM
+      -E  Enable SSL MIT and generate new SSL certs (same as -eg)
+      -g  Generate new SSL certs (overwrites previous ones); can't be used with -d or -D. 
+      -h  Display this help menu
+
 
 When using the `-b` parameter, a .tar.gz file is created in `/app/e2guardian/config/ssl/backup`.
 
-To use this tool when directly inside the container: `/app/sbin/enablesslmitm.sh`
+To use this tool when directly inside the container: `e2g-mitm.sh [options]`
 
-To use this tool from the host: `docker exec -it e2guardian /app/sbin/enablesslmitm.sh && docker restart e2guardian`
+To use this tool from the host: `docker exec -it e2guardian e2g-mitm.sh && docker restart e2guardian`
 
 ### Example uses:
 
 |Description|<div style="width:1000px">Command</div>|
 ---|---
-Enable SSL MITM|`/app/sbin/enablesslmitm.sh`
-Enable & create new certs in `/app/e2guardian/config/ssl/servercerts/` <br>(will overwrite any existing certs)|`/app/sbin/enablesslmitm.sh -g`
-Enable & backup all existing certs before creating new ones|`/app/sbin/enablesslmitm.sh -g -b`
-Disable SSL MITM|`/app/sbin/enablesslmitm.sh -d`
-Disable & delete all certs in `/app/e2guardian/config/ssl/servercerts/`|`/app/sbin/enablesslmitm.sh -D` 
-Disable & backup all existing SSL certs in `/app/e2guardian/config/ssl/`<br>`servercerts/` before deleting them|`/app/sbin/enablesslmitm.sh -D -b`
+Enable SSL MITM|`e2g-mitm.sh -e`
+Enable & create new certs in `/app/e2guardian/config/ssl/servercerts/` <br>(will overwrite any existing certs)|`e2g-mitm.sh -E`
+Enable & backup all existing certs before creating new ones|`e2g-mitm.sh -Eb`
+Disable SSL MITM|`e2g-mitm.sh -d`
+Disable & delete all certs in `/app/e2guardian/config/ssl/servercerts/`|`e2g-mitm.sh -D` 
+Disable & backup all existing SSL certs in `/app/e2guardian/config/ssl/`<br>`servercerts/` before deleting them|`e2g-mitm.sh -Db`
 
 
 &nbsp;
