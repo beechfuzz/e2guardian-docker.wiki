@@ -7,7 +7,7 @@
 
 
 # Quick Info
-An [E2Guardian](https://github.com/e2guardian/e2guardian) Docker container with SSL MITM enabled by default; a secondary proxy is not required.  This container is based on Alpine v3.8, which is how I keep the image so small.
+An [E2Guardian](https://github.com/e2guardian/e2guardian) Docker container with **SSL MITM enabled by default**; a secondary proxy is not required.  This container is based on Alpine v3.8, which is how I keep the image so small.
 
 My goal for this container is to provide a quick and easy way to set up content filtering without too much configuration from the user.  Therefore, SSL MITM is enabled by default and SSL certs are created automatically during building.  For the most part, all the user needs to do is to manage the lists to their liking.
 
@@ -45,19 +45,7 @@ If you want persistent data, then run the following command instead:
         --restart=unless-stopped \
         beechfuzz/e2guardian
         
-You can read more about the `-v` parameter, and the `PUID` and `PGID` variables in the [Installing and Running](https://github.com/beechfuzz/e2guardian-docker/wiki/Installing-and-Running#arguments) section.
-
-### Recommended Arguments
-You can add the following arguments to the `docker run` command for better control over the container:
-
-|Argument |Meaning |
-|-|-|
-|`-v /path/to/config:/app/e2guardian/config`|Make config files and lists persistent|
-|`-v /path/to/log:/app/e2guardian/log`| Make logs persistent|
-|`-e PUID=####`| Specify UID to use inside the container.  [More info](https://github.com/beechfuzz/e2guardian-docker/wiki/PUID-&-PGID).|
-|`-e PGID=####`| Specify GID to use inside the container.  [More info](https://github.com/beechfuzz/e2guardian-docker/wiki/PUID-&-PGID).|
-
-You can read more about the `-v` parameter at the [Persistence and Volumes](https://github.com/beechfuzz/e2guardian-docker/wiki/Persistence-and-Volumes) wiki page, and the `-e` parameter at the [PUID & PGID](https://github.com/beechfuzz/e2guardian-docker/wiki/PUID-&-PGID) wiki page.
+For more advanced options, see the [Installing and Running](https://github.com/beechfuzz/e2guardian-docker/wiki/Installing-and-Running#arguments) section.
 
 &nbsp;
 
