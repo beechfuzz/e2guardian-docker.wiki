@@ -76,3 +76,12 @@ September 2019 is when I really started playing with Docker and getting familiar
 
 ### My Github experience
 This project is my first github project, started 18 Oct 2019.  No prior experience -- I'm still learning here, too.
+
+&nbsp;
+
+# Credits
+
+I did not come up with this entirely on my own; I had to borrow some ideas from other projects because I'm not into reinventing the wheel:
+
+* [E2Guardian](http://www.e2guardian.org)
+* [linuxserver](https://hub.docker.com/u/linuxserver):  Specifically, the PUID/PGID variables came from them, as well as how I implement the volumes.
