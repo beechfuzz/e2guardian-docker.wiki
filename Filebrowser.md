@@ -1,4 +1,4 @@
-This Docker image has the ability to install a web-GUI  called [Filebrowser](https://filebrowser.xyz), which will allow you to edit E2Guardian `/config` files directly from your browser.  By default, Filebrowser listens on port 80.
+This Docker image comes pre-installed with a web-GUI called [Filebrowser](https://filebrowser.xyz), which will allow you to edit E2Guardian `/config` files directly from your browser.  By default, Filebrowser listens on port 80.
 
 ### Enabling Filebrowser
 
