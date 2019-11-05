@@ -55,7 +55,6 @@ For more advanced options, see the [Installing and Running](https://github.com/b
 
 To create a well-documented and easy-to-install E2Guardian environment.  I will try to abide by these standards while maintaining this Docker image:
 
-* **Keep everything contained to the Dockerfile.**  No dependencies on outside scripts or tools; no cloning of this git required.  All you will ever need is just the Dockerfile -- which is why the Dockerfile is so large.
 * **Document all the things.** One of my biggest annoyances with E2Guardian is how scattered the information is.  This makes it difficult to research and can turn people away.  I will do my best to document the most important parts and document the things that are complicated or just plain hard to find any information on.
 * **Keep it intuitive.**  Any self-made features that I add will be intuitive and hopefully easy to figure out or discover in case they're not documented.
 
