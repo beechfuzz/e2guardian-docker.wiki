@@ -69,7 +69,7 @@ The example command above:
 * Forces the container to restart if it fails or crashes
 
 #### <u>Filebrowser</u>
-The run [Filebrowser](https://github.com/beechfuzz/e2guardian-docker/wiki/Filebrowser), you must include the following arguments:
+To run [Filebrowser](https://github.com/beechfuzz/e2guardian-docker/wiki/Filebrowser), you must include the following arguments:
 
 Argument|Meaning 
 -|-
@@ -87,7 +87,7 @@ Argument|Meaning
 `-e FILEBROWSER_LOG=/PATH/TO/filebrowser.log` | Location of `filebrowser.log` file.  Default is `/app/log/filebrowser.log`.
 
 #### <u>Nweb</u>
-The run [Nweb](https://github.com/beechfuzz/e2guardian-docker/wiki/Nweb), you must include the following arguments:
+To run [Nweb](https://github.com/beechfuzz/e2guardian-docker/wiki/Nweb), you must include the following arguments:
 
 Argument|Meaning 
 -|-
