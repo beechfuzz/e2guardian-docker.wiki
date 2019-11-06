@@ -7,7 +7,7 @@
 
 
 # Quick Info
-An [E2Guardian](https://github.com/e2guardian/e2guardian) Docker container with **SSL MITM enabled by default**; a secondary proxy is not required.  This container is based on Alpine v3.8, which is how I keep the image so small.
+An [E2Guardian](https://github.com/e2guardian/e2guardian) Docker container with **[SSL MITM](https://github.com/beechfuzz/e2guardian-docker/wiki/SSL-MITM) enabled by default**; a secondary proxy is not required.  This container is based on Alpine v3.8, which is how I keep the image so small.
 
 My goal for this container is to provide a quick and easy way to set up content filtering without too much configuration from the user.  Therefore, SSL MITM is enabled by default and SSL certs are created automatically during building.  For the most part, all the user needs to do is to manage the lists to their liking.
 
@@ -18,7 +18,14 @@ My goal for this container is to provide a quick and easy way to set up content 
 > E2Guardian is an Open Source web content filter that can work in proxy, transparent, or ICAP server modes.  It filters the actual content of pages based on many methods including phrase matching, request header and URL filtering, etc.  It does not purely filter based on a banned list of sites.
 
 I ripped that straight from their website: [http://www.e2guardian.org](http://www.e2guardian.org/).
-  
+
+### Docker Features
+* [SSL MITM](https://github.com/beechfuzz/e2guardian-docker/wiki/SSL-MITM) enabled and configured by default
+* Automatic enabling/disabling of [SSL MITM](https://github.com/beechfuzz/e2guardian-docker/wiki/SSL-MITM); not necessary to manually edit any files
+* Included web-GUI ([Filebrowser](https://github.com/beechfuzz/e2guardian-docker/wiki/Filebrowser)) for easy editing of config files & lists
+* Included web server ([Nweb](https://github.com/beechfuzz/e2guardian-docker/wiki/Nweb)) for painless distributing of SSL MITM CA certs for client browsers
+* Included [tool](https://github.com/beechfuzz/e2guardian-docker/wiki/Important-Files-and-Directories#appsbine2g-mitmsh) for backing up and generating SSL MITM CA certs
+
 &nbsp;
 
 # Quick Start
