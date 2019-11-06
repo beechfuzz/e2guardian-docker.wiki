@@ -37,8 +37,8 @@ This is enough to get it up and running immediately *without any persistence*.
 If you want persistent data, then run the following command instead:
 
     docker run -d --name="e2guardian" \
-        -v /path/to/config:/app/e2guardian/config \
-        -v /path/to/log:/app/e2guardian/log \
+        -v /path/to/config:/config \
+        -v /path/to/log:/app/log \
         -p 8080:8080 \
         -e PUID=#### \
         -e PGID=#### \
