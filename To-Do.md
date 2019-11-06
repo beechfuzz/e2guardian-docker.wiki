@@ -7,3 +7,4 @@ Here's a list of things I want to accomplish with this project:
   * View access.log
   * Restart service
   * Enable/disable SSL MITM
+* Ability to specify Nweb log location
