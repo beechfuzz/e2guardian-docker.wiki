@@ -39,7 +39,7 @@ When enabled, you will have the following Nweb-related files:
 
 Path | Description
 --|--
-`/app/nweb/nweb.log`|Nweb log file
+`/app/log/nweb.log`|Nweb log file
 
 ### Accessing Nweb
 
