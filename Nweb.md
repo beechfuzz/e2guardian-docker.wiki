@@ -25,7 +25,7 @@ Your complete `docker run` command could look something like this:
         -p 8080:8080 \
         -p 8676:8999 \
         -e NWEB=on \
-        -e NWEB_PORT=8999
+        -e NWEB_PORT=8999 \
         -e PUID=1234 \
         -e PGID=1234 \
         --restart=unless-stopped \
