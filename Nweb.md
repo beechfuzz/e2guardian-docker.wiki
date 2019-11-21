@@ -1,4 +1,4 @@
-This Docker image comes pre-installed with a very tiny webserver [Nweb](https://www.ibm.com/developerworks/systems/library/es-nweb/index.html), whose sole purpose is to serve the server's public CA MITM cert keys, making them easier to distribute to clients.  By default, Nweb listens on port 81.
+This Docker image comes pre-installed with a very tiny webserver [Nweb](https://github.com/beechfuzz/nweb), whose sole purpose is to serve the server's public CA MITM cert keys, making them easier to distribute to clients.  By default, Nweb listens on port 81.
 
 When enabled, Nweb serves the `/app/nweb/index.html` file which contains links to the `/config/ssl/servercerts/cacertificate.crt` and `/config/ssl/servercerts/my_rootCA.der` files for client browsers.
 
