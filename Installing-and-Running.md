@@ -55,9 +55,9 @@ Here's an example `docker run` command:
         -p 8080:8080 \
         -e PUID=1234 \
         -e PGID=1234 \
-        --dns=10.20.30.40
-        --dns=1.1.1.1
-        --dns=1.0.0.1
+        --dns=10.20.30.40 \
+        --dns=1.1.1.1 \
+        --dns=1.0.0.1 \
         --restart=unless-stopped \
     beechfuzz/e2guardian
 
