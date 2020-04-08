@@ -1,4 +1,6 @@
-This Docker image comes pre-installed with a web-GUI called [Filebrowser](https://filebrowser.xyz), which will allow you to edit E2Guardian `/config` files directly from your browser.  By default, Filebrowser listens on port 80.
+This Docker image comes pre-installed with a web-GUI called [Filebrowser](https://filebrowser.xyz), which will allow you to edit E2Guardian `/config` files directly from your browser.  You can also restart the container from Filebrowser by deleting the `_DELETE_ME_TO_RESTART_E2G` file.  This makes it very easy to immediately apply changes you've made to the E2G configuration or lists since you don't have to issue any docker commands to restart the container. 
+
+By default, Filebrowser listens on port 80.
 
 ### Enabling Filebrowser
 
@@ -40,8 +42,10 @@ When enabled, you will have the following Filebrowser-related files:
 
 Path | Description
 --|--
-`/config/filebrowser/database.db`|Filebrowser database file
 `/app/log/filebrowser.log`|Filebrowser log file
+`/config/_DELETE_ME_TO_RESTART_E2G`|Deleting this file from the Filebrowser interface will immediately restart the container
+`/config/filebrowser/database.db`|Default Filebrowser database file
+
 
 
 ### Accessing Filebrowser
